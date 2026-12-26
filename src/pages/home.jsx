@@ -1,133 +1,30 @@
-import React, { useState } from 'react';
+import React from 'react';
 import Header from "../commoncomp/header";
 import Footer from "../commoncomp/footer";
-import { Container, Row, Col, Button, Modal, Form, Badge, Card, Carousel, Accordion } from 'react-bootstrap';
+import { Container, Row, Col, Button, Badge, Card, Carousel, Accordion } from 'react-bootstrap';
 import { FaTooth, FaTeeth, FaMagic, FaStar } from 'react-icons/fa';
 
 export default function Home() {
-    const [showModal, setShowModal] = useState(false);
-    const [selectedSlot, setSelectedSlot] = useState('');
-    const [formData, setFormData] = useState({
-        patientName: '',
-        email: '',
-        phone: '',
-        date: ''
-    });
-
-    const timeSlots = [
-        '09:00 AM',
-        '10:30 AM',
-        '12:00 PM',
-        '04:00 PM',
-        '05:30 PM',
-        '07:00 PM'
-    ];
-
-    const handleClose = () => setShowModal(false);
-    const handleShow = () => setShowModal(true);
-
-    const handleChange = (e) => {
-        setFormData({ ...formData, [e.target.name]: e.target.value });
-    };
-
-    const handleBookingSubmit = (e) => {
-        e.preventDefault();
-        console.log({ ...formData, timeSlot: selectedSlot });
-        handleClose();
-    };
-
     return (
         <>
             <Header />
 
-            <Modal show={showModal} onHide={handleClose} centered>
-                <Modal.Header closeButton>
-                    <Modal.Title className="fs-5">Book Your Appointment</Modal.Title>
-                </Modal.Header>
-                <Form onSubmit={handleBookingSubmit}>
-                    <Modal.Body>
-                        <Form.Group className="mb-3" controlId="patientName">
-                            <Form.Label>Patient's Name</Form.Label>
-                            <Form.Control
-                                type="text"
-                                name="patientName"
-                                value={formData.patientName}
-                                onChange={handleChange}
-                                required
-                            />
-                        </Form.Group>
+            <HeroSection />
 
-                        <Form.Group className="mb-3" controlId="patientEmail">
-                            <Form.Label>Email address</Form.Label>
-                            <Form.Control
-                                type="email"
-                                name="email"
-                                value={formData.email}
-                                onChange={handleChange}
-                                required
-                            />
-                        </Form.Group>
+            <HomeServices />
 
-                        <Form.Group className="mb-3" controlId="patientNumber">
-                            <Form.Label>Patient's Phone Number</Form.Label>
-                            <Form.Control
-                                type="tel"
-                                name="phone"
-                                value={formData.phone}
-                                onChange={handleChange}
-                                required
-                            />
-                        </Form.Group>
+            <Reviews />
 
-                        <Form.Group className="mb-3" controlId="appointmentDate">
-                            <Form.Label className="fw-semibold">Select Date</Form.Label>
-                            <Form.Control
-                                type="date"
-                                name="date"
-                                value={formData.date}
-                                onChange={handleChange}
-                                required
-                            />
-                        </Form.Group>
+            <FAQ />
 
-                        <Form.Group className="mb-3">
-                            <Form.Label className="fw-semibold">Select Time Slot</Form.Label>
-                            <Row className="g-2">
-                                {timeSlots.map((slot, index) => (
-                                    <Col xs={6} md={4} key={index}>
-                                        <input
-                                            type="radio"
-                                            className="btn-check"
-                                            name="timeSlot"
-                                            id={`slot${index + 1}`}
-                                            value={slot}
-                                            checked={selectedSlot === slot}
-                                            onChange={(e) => setSelectedSlot(e.target.value)}
-                                            required
-                                        />
-                                        <label
-                                            className="btn btn-outline-primary w-100 py-2"
-                                            htmlFor={`slot${index + 1}`}
-                                        >
-                                            {slot}
-                                        </label>
-                                    </Col>
-                                ))}
-                            </Row>
-                        </Form.Group>
-                    </Modal.Body>
+            <Footer />
+        </>
+    );
+}
 
-                    <Modal.Footer>
-                        <Button variant="secondary" onClick={handleClose}>
-                            Close
-                        </Button>
-                        <Button variant="primary" type="submit">
-                            Book Now
-                        </Button>
-                    </Modal.Footer>
-                </Form>
-            </Modal>
-
+function HeroSection() {
+    return (
+        <>
             <section id="hero" className="py-5 bg-light">
                 <Container className="py-4">
                     <Row className="align-items-center g-5">
@@ -148,14 +45,7 @@ export default function Home() {
                                 dedicated to your oral health.
                             </p>
                             <div className="d-flex gap-3">
-                                <Button
-                                    variant="primary"
-                                    size="lg"
-                                    className="rounded-pill px-4"
-                                    onClick={handleShow}
-                                >
-                                    Book Appointment
-                                </Button>
+                               
                                 <Button
                                     href="#services"
                                     variant="outline-primary"
@@ -181,7 +71,13 @@ export default function Home() {
                     </Row>
                 </Container>
             </section>
+        </>
+    );
+}
 
+function HomeServices() {
+    return (
+        <>
             <section id="services" className="py-5">
                 <Container className="py-4">
                     <div className="text-center mb-5">
@@ -243,7 +139,13 @@ export default function Home() {
                     </div>
                 </Container>
             </section>
+        </>
+    );
+}
 
+function Reviews() {
+    return (
+        <>
             <section id="reviews" className="py-5 bg-light">
                 <Container className="py-4">
                     <div className="text-center mb-4">
@@ -305,7 +207,13 @@ export default function Home() {
                     </Carousel>
                 </Container>
             </section>
+        </>
+    );
+}
 
+function FAQ() {
+    return (
+        <>
             <section id="faqs" className="py-5">
                 <Container className="py-4">
                     <div className="text-center mb-4">
@@ -347,9 +255,6 @@ export default function Home() {
                     </Accordion>
                 </Container>
             </section>
-
-            <Footer />
         </>
-
     );
 }

@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 export default function Footer() {
     return (
         <>
@@ -12,11 +14,11 @@ export default function Footer() {
                         <div className="col-lg-3">
                             <h4 className="text-white fw-bold mb-3">Navigation</h4>
                             <div className="d-flex flex-column gap-2">
-                                <a href="home.html" className="text-white-50 text-decoration-none">Home</a>
-                                <a href="aboutus.html" className="text-white-50 text-decoration-none">About Us</a>
-                                <a href="pgallery.html" className="text-white-50 text-decoration-none">Pateint Gallery</a>
-                                <a href="contactus.html" className="text-white-50 text-decoration-none">Contact Us</a>
-                                <a className="text-white-50 text-decoration-none" href="services.html">Services</a>
+                                <Link to="/" className="text-white-50 text-decoration-none">Home</Link>
+                                <Link to="/aboutus" className="text-white-50 text-decoration-none">About Us</Link>
+                                <Link to="/patientgallery" className="text-white-50 text-decoration-none">Pateint Gallery</Link>
+                                <Link to="/contact" className="text-white-50 text-decoration-none">Contact Us</Link>
+                                <Link className="text-white-50 text-decoration-none" to="/services">Services</Link>
                             </div>
                         </div>
                         <div className="col-lg-4">
